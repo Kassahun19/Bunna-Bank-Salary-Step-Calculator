@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunna Bank Salary Scale Calculator</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+  <!-- Main Container -->
+  <main class="flex-grow py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-xl mx-auto">
+      
+      <!-- Brand Header -->
+      <div class="text-center mb-8">
+        <span class="bg-blue-50 text-blue-600 text-xs font-bold tracking-wider uppercase px-3 py-1 rounded-full border border-blue-100">
+          Bunna Bank Salary System
+        </span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3 tracking-tight">
+          Salary Step Calculator
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+          Calculate instant and fractional salary step increments
+        </p>
+      </div>
+
+      <!-- Main Calculator Card -->
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 sm:p-8 space-y-6">
+        
+        <!-- Input Form -->
+        <div class="space-y-4">
+          <!-- Job Grade Selection -->
+          <div>
+            <label for="job-grade" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              Job Grade
+            </label>
+            <select id="job-grade" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 cursor-pointer">
+              <option value="" disabled selected>Choose Grade...</option>
+              <option value="I">Grade I</option>
+              <option value="II">Grade II</option>
+              <option value="III">Grade III</option>
+              <option value="IV">Grade IV</option>
+              <option value="V">Grade V</option>
+              <option value="VI">Grade VI</option>
+              <option value="VII">Grade VII</option>
+              <option value="VIII">Grade VIII</option>
+              <option value="IX">Grade IX</option>
+              <option value="X">Grade X</option>
+              <option value="XI">Grade XI</option>
+              <option value="XII">Grade XII</option>
+              <option value="XIII">Grade XIII</option>
+              <option value="XIV">Grade XIV</option>
+              <option value="XV">Grade XV</option>
+              <option value="XVI">Grade XVI</option>
+              <option value="XVII">Grade XVII</option>
+              <option value="XVIII">Grade XVIII</option>
+            </select>
+          </div>
+
+          <!-- Current Gross Salary Input -->
+          <div>
+            <label for="current-salary" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              Current Gross Salary (Birr)
+            </label>
+            <div class="relative">
+              <input 
+                type="number" 
+                id="current-salary" 
+                placeholder="e.g. 15000" 
+                class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-4 pr-12 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+              >
+              <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none text-slate-400 font-medium text-xs">
+                ETB
+              </div>
+            </div>
+          </div>
+
+          <!-- Target Step Selection (Fractional) -->
+          <div>
+            <label for="target-step" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+              Target Step
+            </label>
+            <select id="target-step" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200 cursor-pointer">
+              <option value="1">Step 1 (Immediate Next)</option>
+              <option value="1.5">Step 1.5</option>
+              <option value="2">Step 2</option>
+              <option value="2.5">Step 2.5</option>
+              <option value="3">Step 3</option>
+              <option value="3.5">Step 3.5</option>
+              <option value="4">Step 4</option>
+              <option value="4.5">Step 4.5</option>
+              <option value="5">Step 5</option>
+              <option value="5.5">Step 5.5</option>
+              <option value="6">Step 6</option>
+              <option value="6.5">Step 6.5</option>
+              <option value="7">Step 7</option>
+              <option value="7.5">Step 7.5</option>
+              <option value="8">Step 8</option>
+              <option value="8.5">Step 8.5</option>
+              <option value="9">Step 9 (Ceiling Range)</option>
+              <option value="9.5">Step 9.5</option>
+              <option value="10">Step 10</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Custom Error Display Area -->
+        <div id="error-box" class="hidden bg-red-50 border border-red-100 text-red-600 text-xs rounded-xl p-4 flex items-center gap-2">
+          <svg class="w-4 h-4 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path></svg>
+          <span id="error-message">Please fill in all details accurately.</span>
+        </div>
+
+        <!-- Action Button -->
+        <button 
+          id="btn-calculate"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md shadow-blue-500/10 hover:shadow-lg hover:shadow-blue-500/20 active:scale-[0.98] transition duration-200"
+        >
+          View New Gross Salary
+        </button>
+
+        <!-- Output Result Panel -->
+        <div id="result-panel" class="hidden border-t border-slate-100 pt-6 space-y-4">
+          <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-100/50 rounded-2xl p-6 text-center">
+            <span class="text-xs font-bold text-blue-600 tracking-widest uppercase">
+              New Expected Gross Salary
+            </span>
+            <div class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2 tracking-tight">
+              <span id="display-salary">0.00</span> <span class="text-lg font-semibold text-slate-500">Birr</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-2">
+              Calculated at <span class="font-semibold text-slate-700" id="display-step-label">Step 1</span> for <span class="font-semibold text-slate-700" id="display-grade-label">Grade I</span>
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Clean Footer with Brand Credit -->
+  <footer class="py-6 border-t border-slate-100 text-center text-xs text-slate-400">
+    <p>&copy; 2026 All rights reserved. Built by Kassahun Mulatu.</p>
+  </footer>
+
+  <!-- JavaScript and Salary Data -->
+  <script>
+    // Salary Data Transcribed from Table VI
+    const salaryScaleData = {
+      "I":    [5351, 6421, 7705, 9246, 11095, 13315, 15977, 19173, 23007, 27609],
+      "II":   [6689, 7993, 9551, 11414, 13640, 16299, 19478, 23276, 27815, 33238],
+      "III":  [8026, 9551, 11366, 13525, 16095, 19153, 22792, 27123, 32276, 38409],
+      "IV":   [9551, 11318, 13412, 15893, 18833, 22317, 26446, 31339, 37136, 44007],
+      "V":    [11270, 13298, 15692, 18516, 21849, 25782, 30423, 35899, 42361, 49986],
+      "VI":   [13186, 15493, 18205, 21391, 25134, 29532, 34701, 40773, 47909, 56293],
+      "VII":  [15296, 17896, 20938, 24498, 28663, 33535, 39236, 45906, 53710, 62841],
+      "VIII": [17590, 20493, 23874, 27813, 32402, 37749, 43977, 51234, 59687, 69535],
+      "IX":   [20053, 23261, 26983, 31300, 36308, 42117, 48856, 56673, 65740, 76259],
+      "X":    [22659, 26171, 30228, 34913, 40324, 46575, 53794, 62132, 71762, 82886],
+      "XI":   [30137, 34657, 39856, 45834, 52709, 60615, 69708, 80164, 92189, 106017],
+      "XII":  [36985, 42348, 48488, 55519, 63569, 72787, 83341, 95425, 109262, 125105],
+      "XIII": [43420, 49499, 56429, 64329, 73335, 83602, 95306, 108649, 123859, 141200],
+      "XIV":  [50521, 57341, 65082, 73868, 83840, 95159, 108005, 122586, 139135, 157918],
+      "XV":   [62725, 70879, 80094, 90506, 102271, 115567, 130590, 147567, 166751, 188429],
+      "XVI":  [87897, 98884, 111245, 125150, 140794, 158393, 178192, 200466, 225525, 253715],
+      "XVII": [143593, 160824, 180123, 201738, 225946, 253080, 283427, 317438, 355530, 398194],
+      "XVIII":[327167, 364791, 406742, 453517, 505672, 563824, 628664, 700960, 781570, 871451]
+    };
+
+    // DOM Elements
+    const jobGradeSelect = document.getElementById('job-grade');
+    const currentSalaryInput = document.getElementById('current-salary');
+    const targetStepSelect = document.getElementById('target-step');
+    const btnCalculate = document.getElementById('btn-calculate');
+    const errorBox = document.getElementById('error-box');
+    const errorMessage = document.getElementById('error-message');
+    const resultPanel = document.getElementById('result-panel');
+    const displaySalary = document.getElementById('display-salary');
+    const displayStepLabel = document.getElementById('display-step-label');
+    const displayGradeLabel = document.getElementById('display-grade-label');
+
+    // Utility function to format numbers as currency
+    function formatBirr(value) {
+      return new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }).format(value);
+    }
+
+    // Main calculation trigger
+    btnCalculate.addEventListener('click', () => {
+      // Clear visual state
+      errorBox.classList.add('hidden');
+      jobGradeSelect.classList.remove('border-red-500', 'bg-red-50');
+      currentSalaryInput.classList.remove('border-red-500', 'bg-red-50');
+
+      const grade = jobGradeSelect.value;
+      const currentSalary = parseFloat(currentSalaryInput.value);
+      const targetStep = parseFloat(targetStepSelect.value);
+
+      // Validation
+      if (!grade) {
+        jobGradeSelect.classList.add('border-red-500', 'bg-red-50');
+        showError("Please select a Job Grade.");
+        return;
+      }
+      if (isNaN(currentSalary) || currentSalary <= 0) {
+        currentSalaryInput.classList.add('border-red-500', 'bg-red-50');
+        showError("Please enter a valid Current Gross Salary.");
+        return;
+      }
+
+      // Perform calculations
+      calculateNewSalary(grade, currentSalary, targetStep);
+    });
+
+    function showError(msg) {
+      errorMessage.textContent = msg;
+      errorBox.classList.remove('hidden');
+      resultPanel.classList.add('hidden');
+    }
+
+    function calculateNewSalary(grade, currentSalary, targetStep) {
+      const scale = salaryScaleData[grade];
+      if (!scale) return;
+
+      // Find first index where scale salary is strictly greater than currentSalary
+      let immediateIdx = -1;
+      for (let i = 0; i < scale.length; i++) {
+        if (scale[i] > currentSalary) {
+          immediateIdx = i;
+          break;
+        }
+      }
+
+      if (immediateIdx === -1) {
+        showError(`The entered salary (${formatBirr(currentSalary)} Birr) matches or exceeds the Ceiling scale of Grade ${grade} (${formatBirr(scale[scale.length - 1])} Birr).`);
+        return;
+      }
+
+      // Target Step index mapping
+      const targetFloatIdx = immediateIdx + (targetStep - 1);
+      let finalSalary = 0;
+
+      const idxFloor = Math.floor(targetFloatIdx);
+      const idxCeil = Math.ceil(targetFloatIdx);
+
+      if (idxFloor < scale.length && idxCeil < scale.length) {
+        const valFloor = scale[idxFloor];
+        const valCeil = scale[idxCeil];
+        
+        if (idxFloor === idxCeil) {
+          finalSalary = valFloor;
+        } else {
+          // Midpoint logic (for fractional .5 steps)
+          finalSalary = valFloor + (targetFloatIdx - idxFloor) * (valCeil - valFloor);
+        }
+      } else {
+        // Extrapolation beyond scale ceiling
+        const lastIdx = scale.length - 1;
+        const secondLastIdx = scale.length - 2;
+        const finalScaleValue = scale[lastIdx];
+        const prevScaleValue = scale[secondLastIdx];
+        const diff = finalScaleValue - prevScaleValue;
+        
+        const stepsBeyond = targetFloatIdx - lastIdx;
+        finalSalary = finalScaleValue + (stepsBeyond * diff);
+      }
+
+      // Display outputs dynamically
+      displaySalary.textContent = formatBirr(finalSalary);
+      displayStepLabel.textContent = `Step ${targetStep}`;
+      displayGradeLabel.textContent = `Grade ${grade}`;
+
+      // Animate/Reveal result panel
+      resultPanel.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
